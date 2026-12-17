@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Login | OTP Authentication</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+    </div>
+
+    <main class="container">
+
+        <div class="login-box">
+
+            <div class="logo">
+                <div class="logo-icon">🔐</div>
+                <h2>Secure<span>Login</span></h2>
+            </div>
+
+            <div class="heading">
+                <h1>Welcome Back!</h1>
+                <p>Login securely using your email address.</p>
+            </div>
+
+            <!-- Email Section -->
+
+            <div id="email-section">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+                    <span>✉️</span>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <button id="sendBtn" onclick="sendOTP()">
+                    <span id="sendText">Send OTP</span>
+                    <span>→</span>
+                </button>
+
+                <p class="secure-text">
+                    🛡️ Your account is protected with email verification.
+                </p>
+
+            </div>
+
+
+            <!-- OTP Section -->
+
+            <div id="otp-section" style="display:none;">
+
+                <div class="mail-icon">📩</div>
+
+                <h3>Verify Your Email</h3>
+
+                <p class="otp-description">
+                    We've sent a 6-digit verification code to
+                </p>
+
+                <p id="email-display"></p>
+
+                <label>Enter Verification Code</label>
+
+                <div class="otp-inputs">
+                    <input class="otp-digit" maxlength="1" inputmode="numeric">
+                    <input class="otp-digit" maxlength="1" inputmode="numeric">
+                    <input class="otp-digit" maxlength="1" inputmode="numeric">
+                    <input class="otp-digit" maxlength="1" inputmode="numeric">
+                    <input class="otp-digit" maxlength="1" inputmode="numeric">
+                    <input class="otp-digit" maxlength="1" inputmode="numeric">
+                </div>
+
+                <button id="verifyBtn" onclick="verifyOTP()">
+                    Verify & Login →
+                </button>
+
+                <div class="resend">
+                    <span>Didn't receive the code?</span>
+                    <button id="resendBtn" onclick="sendOTP()" disabled>
+                        Resend OTP (60s)
+                    </button>
+                </div>
+
+                <button class="change-btn" onclick="changeEmail()">
+                    ← Change Email Address
+                </button>
+
+            </div>
+
+
+            <!-- Message -->
+
+            <div id="message"></div>
+
+            <div class="footer">
+                © 2026 SecureLogin. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
